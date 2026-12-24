@@ -1,0 +1,617 @@
+
+/*
+ * BUDGET PLAY — PREMIUM ELECTRIC GAMING DESIGN
+ */
+
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: white;
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: white;
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--primary);
+  --color-chart-2: var(--brand-red);
+  --color-chart-3: var(--muted-foreground);
+  --color-chart-4: var(--accent);
+  --color-chart-5: white;
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-primary-foreground: white;
+  --color-sidebar-accent: var(--accent);
+  --color-sidebar-accent-foreground: white;
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--ring);
+
+  --color-brand-red: var(--brand-red);
+  --color-border-strong: var(--border-strong);
+
+  --font-display: "Orbitron", sans-serif;
+  --font-sans: "Manrope", sans-serif;
+  --font-tech: "Rajdhani", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 1rem;
+
+  --background: oklch(0.105 0.025 265);
+  --foreground: oklch(0.98 0.005 250);
+
+  --card: oklch(0.155 0.035 265);
+  --card-foreground: oklch(0.98 0.005 250);
+
+  --popover: oklch(0.15 0.035 265);
+  --popover-foreground: var(--foreground);
+
+  --primary: oklch(0.68 0.22 255);
+  --primary-foreground: white;
+
+  --secondary: oklch(0.19 0.04 265);
+  --muted: oklch(0.19 0.035 265);
+  --muted-foreground: oklch(0.72 0.025 255);
+
+  --accent: oklch(0.25 0.075 255);
+
+  --brand-red: oklch(0.65 0.237 20);
+  --destructive: var(--brand-red);
+  --border: oklch(1 0 0 / 9%);
+  --border-strong: oklch(1 0 0 / 18%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: var(--primary);
+
+  --gradient-brand: linear-gradient(
+    110deg,
+    oklch(0.63 0.24 260),
+    oklch(0.72 0.19 235),
+    oklch(0.68 0.22 255)
+  );
+
+  --shadow-card: 0 20px 60px -25px oklch(0 0 0 / 85%);
+
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: white;
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: white;
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+/* GLOBAL DESIGN */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--background);
+  }
+
+  body {
+    background:
+      radial-gradient(
+        ellipse at 50% -20%,
+        oklch(0.28 0.10 255 / 22%),
+        transparent 55%
+      ),
+      var(--background);
+    color: var(--foreground);
+    font-family: "Manrope", sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Orbitron", sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+  }
+
+  h1 {
+    text-shadow: 0 0 30px oklch(0.65 0.23 258 / 18%);
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: oklch(0.65 0.23 258 / 40%);
+    color: white;
+  }
+}
+
+/* PREMIUM BUTTONS */
+@utility btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.1rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 0.75rem;
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease,
+    box-shadow 0.25s ease;
+  animation: electricPulse 3s ease-in-out infinite;
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      oklch(1 0 0 / 30%),
+      transparent
+    );
+    transform: skewX(-22deg);
+    animation: electricSweep 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+    box-shadow:
+      0 0 15px oklch(0.65 0.23 258 / 65%),
+      0 0 35px oklch(0.65 0.23 258 / 35%);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
+  }
+}
+
+@utility btn-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+@utility btn-brand {
+  background: var(--gradient-brand);
+  color: white;
+  box-shadow: 0 0 20px oklch(0.65 0.23 258 / 30%);
+}
+
+@utility btn-outline {
+  border: 1px solid var(--border-strong);
+  background: oklch(1 0 0 / 4%);
+  color: var(--foreground);
+
+  &:hover {
+    border-color: var(--primary);
+    background: oklch(0.65 0.23 258 / 12%);
+  }
+}
+
+/* PRIMARY BUTTON ELECTRIC GLOW */
+button.bg-primary,
+a.bg-primary {
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 15px oklch(0.65 0.23 258 / 25%);
+  transition: all 0.25s ease;
+}
+
+button.bg-primary:hover,
+a.bg-primary:hover {
+  box-shadow:
+    0 0 15px oklch(0.65 0.23 258 / 65%),
+    0 0 35px oklch(0.65 0.23 258 / 35%);
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+/* PRICE AND TECHNICAL TEXT */
+.price,
+.pricing-price {
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* GRADIENT TEXT */
+@utility text-gradient-brand {
+  background: var(--gradient-brand);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-brand {
+  background: var(--gradient-brand);
+}
+
+/* ELECTRIC ANIMATIONS */
+@keyframes electricPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 5px oklch(0.65 0.23 258 / 25%),
+      0 0 12px oklch(0.65 0.23 258 / 12%);
+  }
+
+  50% {
+    box-shadow:
+      0 0 14px oklch(0.65 0.23 258 / 60%),
+      0 0 32px oklch(0.65 0.23 258 / 30%);
+  }
+}
+
+@keyframes electricSweep {
+  0%, 15% {
+    left: -120%;
+  }
+
+  55%, 100% {
+    left: 150%;
+  }
+}
+
+/* PRICING ELECTRIC CARDS */
+.pricing-electric-card {
+  position: relative;
+  isolation: isolate;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.pricing-electric-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--electric-angle, 0deg),
+    transparent 0deg,
+    #06b6d4 65deg,
+    #3b82f6 120deg,
+    transparent 180deg,
+    #22d3ee 260deg,
+    transparent 360deg
+  );
+  animation: electricRotate 4s linear infinite;
+  pointer-events: none;
+}
+
+.pricing-electric-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 28px rgba(34, 211, 238, 0.14);
+}
+
+.pricing-featured::before {
+  opacity: 1;
+  animation-duration: 3s;
+}
+
+/* GLOWING PRICING TEXT */
+.pricing-neon-text {
+  color: #e0faff;
+  text-shadow:
+    0 0 5px rgba(34, 211, 238, 0.8),
+    0 0 15px rgba(34, 211, 238, 0.5),
+    0 0 30px rgba(34, 211, 238, 0.25);
+}
+
+.pricing-price-glow {
+  color: #67e8f9;
+  text-shadow:
+    0 0 8px rgba(34, 211, 238, 0.7),
+    0 0 20px rgba(34, 211, 238, 0.35);
+}
+
+/* BUY NOW + CHECKOUT ELECTRIC BUTTON */
+button.electric-buy-button,
+a.electric-buy-button {
+  display: flex !important;
+  position: relative !important;
+  isolation: isolate !important;
+  z-index: 5 !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  min-height: 56px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  padding: 16px 20px !important;
+
+  border: 1px solid #67e8f9 !important;
+  border-radius: 12px !important;
+
+  background: linear-gradient(
+    110deg,
+    #0891b2,
+    #2563eb,
+    #0891b2
+  ) !important;
+  background-size: 200% 100% !important;
+
+  color: #ffffff !important;
+  font-family: "Rajdhani", sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.12em !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+
+  box-shadow:
+    0 0 12px rgba(34, 211, 238, 0.4),
+    0 0 25px rgba(34, 211, 238, 0.15),
+    inset 0 0 12px rgba(255, 255, 255, 0.08) !important;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-position 0.5s ease !important;
+}
+
+/* LIGHT SWEEP */
+button.electric-buy-button::before,
+a.electric-buy-button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -50%;
+  left: -80%;
+  width: 45%;
+  height: 200%;
+  transform: rotate(25deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  animation: electricSweep 3.5s ease-in-out infinite;
+  pointer-events: none !important;
+}
+
+/* BUTTON HOVER */
+button.electric-buy-button:hover,
+a.electric-buy-button:hover {
+  transform: translateY(-2px);
+  background-position: 100% 0 !important;
+  box-shadow:
+    0 0 18px rgba(34, 211, 238, 0.7),
+    0 0 35px rgba(34, 211, 238, 0.3) !important;
+  filter: brightness(1.12);
+}
+
+button.electric-buy-button:active,
+a.electric-buy-button:active {
+  transform: scale(0.98);
+}
+
+/* CHECKOUT MODAL */
+.checkout-overlay {
+  animation: checkoutFade 0.2s ease-out;
+}
+
+.checkout-panel {
+  animation: checkoutEnter 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.checkout-option {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.checkout-option:hover {
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.12);
+}
+
+/* MARQUEE */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 90s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-track[data-reverse="true"] {
+  animation-direction: reverse;
+}
+
+.marquee[data-paused="true"] .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* SCROLL REVEAL */
+[data-reveal] {
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* ELECTRIC ROTATION */
+@property --electric-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes electricRotate {
+  to {
+    --electric-angle: 360deg;
+  }
+}
+
+@keyframes checkoutFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes checkoutEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 640px) {
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.025em;
+  }
+
+  body {
+    background:
+      radial-gradient(
+        ellipse at 50% 0%,
+        oklch(0.28 0.10 255 / 15%),
+        transparent 55%
+      ),
+      var(--background);
+  }
+
+  .pricing-electric-card:hover {
+    transform: none;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee {
+    overflow-x: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .btn,
+  .pricing-electric-card::before,
+  button.electric-buy-button::before,
+  a.electric-buy-button::before {
+    animation: none !important;
+  }
+
+  .checkout-overlay,
+  .checkout-panel,
+  .pricing-electric-card {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  [data-reveal] {
+    transition: none;
+  }
+}
