@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
-import gcashQR from "@/assets/gcash-qr.png";
+import gcashQR from "@/assets/IMG_20261224_214148.png";
 
 const pricingPlans = [
   {
